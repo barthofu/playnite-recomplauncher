@@ -1,0 +1,7 @@
+Id: RecompLauncherLibrary_b8e4c2a1-9d3f-4e7b-8a1c-5f2d9e4b7a01
+Name: RecompLauncher
+Author: RecompLauncher Sync
+Version: 1.0.0
+Module: RecompLauncherLibrary.dll
+Type: GameLibrary
+Icon: icon.png
