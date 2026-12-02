@@ -27,7 +27,7 @@ namespace RecompLauncherLibrary
 
         private void BrowseExe_Click(object sender, RoutedEventArgs e)
         {
-            var selected = playniteApi.Dialogs.SelectFile("Exécutable RecompLauncher|recomplauncher.exe;*.exe");
+            var selected = playniteApi.Dialogs.SelectFile("RecompLauncher Executable|recomplauncher.exe;*.exe");
             if (!string.IsNullOrWhiteSpace(selected) && ViewModel?.Settings != null)
             {
                 ViewModel.Settings.LauncherExecutable = selected;

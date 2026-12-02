@@ -77,7 +77,7 @@ namespace RecompLauncherLibrary
 
                 yield return new AutomaticPlayController(args.Game)
                 {
-                    Name = "Lancer via RecompLauncher",
+                    Name = "Play via RecompLauncher",
                     Type = AutomaticPlayActionType.File,
                     Path = launcherExe,
                     Arguments = $"--play {args.Game.GameId}",
@@ -99,7 +99,7 @@ namespace RecompLauncherLibrary
                 {
                     yield return new AutomaticPlayController(args.Game)
                     {
-                        Name = "Lancer directement",
+                        Name = "Launch directly",
                         Type = AutomaticPlayActionType.File,
                         Path = directExe,
                         Arguments = installed.Args ?? string.Empty,

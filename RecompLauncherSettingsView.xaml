@@ -9,37 +9,37 @@
     <StackPanel Margin="20">
         <TextBlock Text="RecompLauncher" FontSize="18" FontWeight="Bold" Margin="0,0,0,16" />
 
-        <TextBlock Text="Dossier de données RecompLauncher (contenant library.json) :" Margin="0,0,0,4" />
+        <TextBlock Text="RecompLauncher data folder (containing library.json):" Margin="0,0,0,4" />
         <DockPanel Margin="0,0,0,12">
-            <Button Content="Parcourir..." DockPanel.Dock="Right" Margin="8,0,0,0" Padding="10,4" Click="BrowseDataDir_Click" />
+            <Button Content="Browse..." DockPanel.Dock="Right" Margin="8,0,0,0" Padding="10,4" Click="BrowseDataDir_Click" />
             <TextBox Text="{Binding Settings.DataDirectory, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" />
         </DockPanel>
 
-        <TextBlock Text="Exécutable RecompLauncher (recomplauncher.exe) :" Margin="0,0,0,4" />
+        <TextBlock Text="RecompLauncher executable (recomplauncher.exe):" Margin="0,0,0,4" />
         <DockPanel Margin="0,0,0,16">
-            <Button Content="Parcourir..." DockPanel.Dock="Right" Margin="8,0,0,0" Padding="10,4" Click="BrowseExe_Click" />
+            <Button Content="Browse..." DockPanel.Dock="Right" Margin="8,0,0,0" Padding="10,4" Click="BrowseExe_Click" />
             <TextBox Text="{Binding Settings.LauncherExecutable, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" />
         </DockPanel>
 
-        <TextBlock Text="Mode de lancement des jeux :" Margin="0,0,0,6" />
+        <TextBlock Text="Game launch mode:" Margin="0,0,0,6" />
         <StackPanel Margin="0,0,0,16">
-            <RadioButton Content="Via RecompLauncher (--play) — Recommandé (cloud saves, temps de jeu, menu rapide)"
+            <RadioButton Content="Via RecompLauncher (--play) — Recommended (cloud saves, playtime, quick menu)"
                          IsChecked="{Binding IsRecompLaunchMode, Mode=TwoWay}"
                          GroupName="LaunchModeGroup"
                          Margin="0,0,0,6" />
-            <RadioButton Content="Exécutable direct du jeu (lance directement le .exe installé)"
+            <RadioButton Content="Direct game executable (launches the installed .exe directly)"
                          IsChecked="{Binding IsDirectLaunchMode, Mode=TwoWay}"
                          GroupName="LaunchModeGroup" />
         </StackPanel>
 
-        <TextBlock Text="Options de synchronisation :" FontWeight="SemiBold" Margin="0,0,0,8" />
-        <CheckBox Content="Synchroniser les métadonnées et jaquettes (depuis cache\pc-catalog.json)"
+        <TextBlock Text="Sync options:" FontWeight="SemiBold" Margin="0,0,0,8" />
+        <CheckBox Content="Sync metadata and artwork (from cache\pc-catalog.json)"
                   IsChecked="{Binding Settings.SyncMetadata}"
                   Margin="0,0,0,6" />
-        <CheckBox Content="Synchroniser le temps de jeu et la dernière activité (depuis library.json)"
+        <CheckBox Content="Sync playtime and last activity (from library.json)"
                   IsChecked="{Binding Settings.SyncPlaytime}"
                   Margin="0,0,0,6" />
-        <CheckBox Content="Utiliser le nom du jeu original (ex: Breath of the Wild) au lieu du nom du recomp"
+        <CheckBox Content="Use original game title (e.g. Breath of the Wild) instead of recomp name"
                   IsChecked="{Binding Settings.UseOriginalGameName}"
                   Margin="0,0,0,6" />
     </StackPanel>

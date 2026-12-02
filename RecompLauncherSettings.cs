@@ -141,13 +141,13 @@ namespace RecompLauncherLibrary
 
             if (string.IsNullOrWhiteSpace(Settings.DataDirectory) || !Directory.Exists(Settings.DataDirectory))
             {
-                errors.Add($"Le dossier de données RecompLauncher est introuvable : {Settings.DataDirectory}");
+                errors.Add($"RecompLauncher data folder not found: {Settings.DataDirectory}");
             }
 
             if (Settings.LaunchMode == RecompLaunchMode.RecompLauncher &&
                 (string.IsNullOrWhiteSpace(Settings.LauncherExecutable) || !File.Exists(Settings.LauncherExecutable)))
             {
-                errors.Add($"L'exécutable RecompLauncher est introuvable : {Settings.LauncherExecutable}");
+                errors.Add($"RecompLauncher executable not found: {Settings.LauncherExecutable}");
             }
 
             return errors.Count == 0;

@@ -27,7 +27,7 @@ if (-not (Test-Path $msbuild)) {
     }
 }
 if (-not $msbuild -or -not (Test-Path $msbuild)) {
-    throw "MSBuild.exe introuvable. Installez Visual Studio ou Build Tools."
+    throw "MSBuild.exe not found. Please install Visual Studio or Build Tools."
 }
 
 & $msbuild (Join-Path $root "RecompLauncherLibrary.csproj") /p:Configuration=Release /p:FrameworkPathOverride="$refPath" /nologo /v:minimal
@@ -66,7 +66,7 @@ foreach ($targetDir in $targets) {
             Copy-Item (Join-Path $releaseDir "icon.png") $targetDir -Force
             Write-Host "Installed -> $targetDir"
         } catch {
-            Write-Warning "Impossible de copier vers $targetDir (Playnite est peut-être ouvert)."
+            Write-Warning "Could not copy to $targetDir (Playnite may currently be running)."
         }
     } else {
         New-Item -ItemType Directory -Force -Path $targetDir | Out-Null
